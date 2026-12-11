@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ek zaroori sawaal</title>
+<meta name="claude:search" content="Teen screen wala mazaakiya prank page Hinglish mein. Ek sawaal, bhaagne wala Nahi button aur aakhir mein prank reveal.">
+<style>
+:root{--bg:#ffe45e;--ink:#1d1a39;--btn:#ff4f79;--alt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;text-align:center;overflow:hidden}
+section{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box}
+section.on{display:flex}
+h1{margin:0;font-size:2rem}
+.e{font-size:5rem}
+button{font:700 1.1rem system-ui,sans-serif;border:3px solid var(--ink);border-radius:40px;padding:14px 30px;background:var(--btn);color:var(--ink);cursor:pointer}
+#no{background:var(--alt);transition:transform .15s}
+</style>
+</head>
+<body>
+<section class="on" id="s1">
+  <div class="e">🎁</div>
+  <h1>Tumhare liye ek surprise hai!</h1>
+  <button onclick="go('s2')">Kholo</button>
+</section>
+<section id="s2">
+  <div class="e">🤔</div>
+  <h1>Sach batao, tum pagal ho na?</h1>
+  <button onclick="go('s3')">Haan</button>
+  <button id="no">Nahi</button>
+</section>
+<section id="s3">
+  <div class="e">😂</div>
+  <h1>Pakde gaye!</h1>
+  <p>Tumne khud maan liya. Ab screenshot sabko jayega (mazaak hai 😜)</p>
+  <button onclick="go('s1')">Dobara dekho</button>
+</section>
+<script>
+const no=document.getElementById('no');
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  no.style.transform='';
+}
+function run(e){
+  e.preventDefault();
+  const x=(Math.random()-.5)*(innerWidth-150);
+  const y=Math.random()*innerHeight*.25;
+  no.style.transform=`translate(${x}px,${y}px)`;
+}
+['pointerenter','pointerdown','click'].forEach(t=>no.addEventListener(t,run));
+</script>
+</body>
+</html>
